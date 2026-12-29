@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashik + Priya</title>
+<meta name="claude:search" content="A romantic couple website for Ashik and Priya with photos, a song, a love quiz and a Do you love me question whose No button runs away. Deep plum and rose design.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#2b1030;--ink:#ffeef1;--soft:#e3bfd0;--rose:#ff6f8b;--gold:#f6c77d;--on:#3a1530}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.8 "Hind Siliguri",sans-serif;text-align:center;overflow-x:hidden}
+section{max-width:40rem;margin:auto;padding:3rem 1.25rem}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;margin:0;line-height:1.3}
+h1{font-size:clamp(3.4rem,15vw,6rem);color:var(--rose);text-shadow:0 0 24px #ff6f8b80}
+h2{font-size:2.6rem;color:var(--gold);margin-bottom:1rem}
+p{color:var(--soft)}
+button{font:600 1.05rem "Hind Siliguri",sans-serif;background:var(--rose);color:var(--on);border:0;border-radius:99px;padding:.7rem 1.6rem;margin:.35rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pics{display:flex;gap:1rem;justify-content:center}
+figure{margin:0;flex:1;max-width:15rem;background:#fff4ec;color:var(--on);padding:.5rem;rotate:-3deg}
+figure+figure{rotate:3deg}
+.ph{aspect-ratio:3/4;background:#e9c9d6 center/cover;display:grid;place-items:center}
+#ask{min-height:20rem}
+#no{background:var(--soft);transition:translate .25s,scale .25s}
+#gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center}
+#gate[hidden]{display:none}
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:4}
+.h{position:fixed;bottom:-2rem;color:var(--rose);font-size:2rem;pointer-events:none;animation:up 3s ease-in forwards}
+@keyframes up{to{translate:0 -110vh;opacity:0}}
+@media (prefers-reduced-motion:reduce){.h{display:none}}
+#letter{background:#fff4ec;border-radius:6px;padding:1rem 1.5rem;margin-top:1rem;text-align:left}
+#letter p{color:var(--on)}
+details{background:#fff4ec;color:var(--on);border-radius:8px;padding:.8rem 1rem;margin:.6rem 0;text-align:left}
+summary{cursor:pointer;font-weight:600}details p{color:var(--on)}
+#mem{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;max-width:20rem;margin:auto}
+#mem button{margin:0;padding:0;aspect-ratio:1;border-radius:10px;font-size:1.8rem}
+#field{position:relative;height:18rem;border:2px dashed var(--rose);border-radius:12px}
+#field button{position:absolute;background:none;font-size:2.4rem;padding:0;margin:0;color:var(--rose)}
+.bub{position:fixed;bottom:-4rem;z-index:3;pointer-events:none;border:1px solid #ffffff80;border-radius:50%;width:3rem;height:3rem;display:grid;place-items:center;background:#ffffff18;animation:up 9s linear forwards}
+@media (prefers-reduced-motion:reduce){.bub{display:none}}
+#wheel{width:14rem;height:14rem;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;font-size:3rem;transition:rotate 3s cubic-bezier(.2,.8,.2,1);background:conic-gradient(#ff6f8b 0 60deg,#f6c77d 0 120deg,#c77dff 0 180deg,#ff6f8b 0 240deg,#f6c77d 0 300deg,#c77dff 0)}
+meter{width:100%;height:2rem}
+body{background:radial-gradient(90% 50% at 15% 0,#7a1f5c99,transparent),radial-gradient(80% 50% at 100% 45%,#43207a99,transparent),radial-gradient(90% 40% at 20% 100%,#8a1c4a99,transparent),#170a24;background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffd9e4,transparent),radial-gradient(2px 2px at 150px 70px,#f6c77d,transparent);background-size:180px 180px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.8}}
+section{margin:1.5rem auto;width:calc(100% - 1.5rem);background:#ffffff0f;border:1px solid #ffb3c840;border-radius:28px;box-shadow:0 12px 40px #0006,inset 0 0 30px #ff6f8b14;padding:2rem 1rem}
+h2{text-shadow:0 0 18px #f6c77d66}
+button:not(#no){background:linear-gradient(135deg,#ff5c8a,#ffa1b5);box-shadow:0 4px 18px #ff5c8a66}
+#field button{background:none!important;box-shadow:none!important}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.5rem 0 1.5rem}
+.clock div{aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(var(--rose) calc(var(--p)*1%),#ffffff22 0)}
+.clock span{display:grid;place-content:center;height:100%;border-radius:50%;background:#2a1036;line-height:1.2;font-size:.75rem}
+.clock b{font-size:1.35rem}
+#field{overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#field button{left:0;top:0;width:3.5rem;height:3.5rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:16rem;margin:auto}
+#ttt button{margin:0;padding:0;aspect-ratio:1;border-radius:16px;font-size:2rem}
+section{padding:2.75rem 1rem}h2{font-size:3rem}
+.bub{z-index:-1}
+#wheel{width:min(19rem,100%);height:auto;aspect-ratio:1;background:none;border:8px solid var(--gold);box-shadow:0 0 0 3px #7a1f5c,0 0 40px #f6c77d80}
+#wheel svg{width:100%;height:100%}
+#meter{--f:0%;font-size:13rem;line-height:1.1;background:linear-gradient(0deg,#ff3d74 var(--f),#ffffff26 var(--f));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #ff5c8a80)}
+#env{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+#env button{margin:0;border-radius:14px;padding:1rem .5rem;min-height:8rem;background:linear-gradient(#fff4ec,#ffd9e4)!important;line-height:1.5}
+#env b{display:block;font-size:2.6rem}
+dialog{width:min(22rem,90%);border:3px double var(--gold);border-radius:18px;background:#fff4ec;color:var(--on);padding:1.5rem;white-space:pre-line}
+dialog::backdrop{background:#170a24d9}
+#bal{display:grid;grid-template-columns:repeat(4,1fr)}
+#bal button{background:none!important;box-shadow:none!important;font-size:3rem;margin:0;padding:.3rem 0}
+#sw{position:relative;width:min(100%,300px);aspect-ratio:2;margin:auto;display:grid;place-items:center;background:#fff4ec;color:var(--on);border-radius:16px;overflow:hidden}
+#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#gift{font-size:5rem;background:none!important;box-shadow:none!important}
+dialog p{color:var(--on);font-size:1.15rem}
+</style>
+</head>
+<body>
+<div id="gate"><h1>Priya ♥</h1><p>তোমার জন্য কিছু আছে</p><button id="enter">এখানে ট্যাপ করো</button></div>
+<button id="music" hidden>গান থামাও</button>
+<section><h1>Ashik + Priya</h1><p>তুমি আছো বলেই সবকিছু এত সুন্দর।</p></section>
+<section>
+<div class="pics">
+<figure><div class="ph" id="p1">Ashik-এর ছবি</div>আমার পাগলামি</figure>
+<figure><div class="ph" id="p2">Priya-র ছবি</div>আমার শান্তি</figure>
+</div>
+<p>“হাজার মানুষের ভিড়েও আমার চোখ শুধু তোমাকেই খোঁজে।”</p>
+</section>
+<section><h2>তুমি আমাকে কতটা চেনো?</h2><p id="q"></p><div id="opts"></div><p id="msg" aria-live="polite"></p></section>
+<section><h2>ভালোবাসার চাকা</h2><p>চাকা ঘোরাও, যা আসবে তাই করতে হবে</p><div>▼</div><div id="wheel"></div><button id="spin">ঘোরাও</button><p id="task" aria-live="polite"></p></section>
+<section><h2>কতটা ভালোবাসি?</h2><div id="meter" aria-hidden="true">♥</div><p id="pct" aria-live="polite">0%</p><button id="measure">ভালোবাসা মাপো</button></section>
+<section id="ask"><h2>Do you love me?</h2><button id="yes">Yes</button><button id="no">No</button><p id="ans" aria-live="polite"></p></section>
+<section><h2>আমাদের বিশেষ দিন</h2><p id="b1"></p><p id="b2"></p></section>
+<section><h2>তোমার জন্য চিঠি</h2><details><summary>আমাকে miss করলে এটা খোলো</summary><p>প্রিয় Priya,<br>চোখটা বন্ধ করো, আমি তোমার পাশেই আছি। আমিও তোমাকে ঠিক ততটাই miss করি, হয়তো একটু বেশি।<br>শুধু তোমার, Ashik</p></details><details><summary>তোমার মন খারাপ হলে এটা খোলো</summary><p>প্রিয় Priya,<br>সব ঠিক হয়ে যাবে। যা হয়েছে আমাকে বলো, আমি মন দিয়ে শুনবো।<br>শুধু তোমার, Ashik</p></details><details><summary>আমার উপর রাগ হলে এটা খোলো</summary><p>প্রিয় Priya,<br>বকা দাও, কিন্তু কথা বন্ধ কোরো না। আমি sorry, আর তুমি আমার কাছে সবচেয়ে দামি।<br>শুধু তোমার, Ashik</p></details><details><summary>ঘুম না আসলে এটা খোলো</summary><p>প্রিয় Priya,<br>আমাদের প্রিয় গানটা শোনো আর ভাবো, কেউ একজন তোমার কথা ভাবছে।<br>শুধু তোমার, Ashik</p></details><details><summary>নিজেকে একা লাগলে এটা খোলো</summary><p>প্রিয় Priya,<br>তুমি একা না। একটা call দাও, আমি আছি।<br>শুধু তোমার, Ashik</p></details><details><summary>হাসতে ইচ্ছা করলে এটা খোলো</summary><p>প্রিয় Priya,<br>মনে করো আমি তোমার রাগ ভাঙাতে নাচার চেষ্টা করছি।<br>শুধু তোমার, Ashik</p></details></section>
+<section><h2>মনের জোড়া মেলাও</h2><p>একই ছবির জোড়া মেলাও</p><div id="mem"></div><p id="memmsg" aria-live="polite"></p><button id="memnew">নতুন করে খেলো</button></section>
+<section><h2>আমার মনটা ধরো</h2><p>৩০ সেকেন্ডে ২০টা heart ধরে আমার ভালোবাসা জিতে নাও</p><div id="field"></div><p id="catchmsg" aria-live="polite"></p><button id="go">শুরু করো</button></section>
+<section><h2>বেলুন ফাটাও</h2><p>প্রতিটা বেলুনে লুকানো একটা কথা</p><div id="bal"></div><p id="balmsg" aria-live="polite"></p></section>
+<section><h2>ঘষে দেখো</h2><p>আঙুল দিয়ে ঘষো, একটা গোপন কথা আছে</p><div id="sw"><b>তুমি আমার আজীবনের<br>সবচেয়ে প্রিয় মানুষ ♥</b><canvas id="sc" width="300" height="150"></canvas></div></section>
+<section><h2>তোমার উপহার</h2><button id="gift" aria-label="উপহার খোলো">🎁</button><p id="gmsg" aria-live="polite">তিনবার ট্যাপ করো</p></section>
+<section><h2>Love tic tac toe</h2><p>তুমি ❤️, আমি 💋। দেখি কে কার মন জেতে</p><div id="ttt"></div><p id="tmsg" aria-live="polite"></p><button id="tnew">আবার খেলি</button></section>
+<section><h2>কেন তোমাকে ভালোবাসি</h2><p id="reason" aria-live="polite">বোতামটা চাপো</p><button id="why">আরেকটা কারণ</button></section>
+<section><h2>একটা virtual hug</h2><button id="hug">জড়িয়ে ধরো 🤗</button><p id="hugmsg" aria-live="polite"></p></section>
+<section><h2>আমার প্রতিজ্ঞা</h2><p>সবসময় তোমার কথা শুনবো।<br>রাগ করে ঘুমাতে যাবো না।<br>তোমার স্বপ্নে পাশে থাকবো।<br>তোমার হাত ছাড়বো না।</p></section>
+<section><p>“তোমার সাথে বুড়ো হতে চাই, ঝগড়া করতে করতে।”</p></section>
+<script>
+const SONG="https://www.image2url.com/r2/default/audio/1798290719605-84c4206e-5caa-4a20-ab29-7a029c055a23.mp3", PIC1="https://i.ibb.co.com/DHCzSH5M/IMG-20261216-WA0059.jpg", PIC2="https://i.ibb.co.com/8DMdTYYX/1798283790713.jpg";
+const $=id=>document.getElementById(id);
+[PIC1,PIC2].forEach((s,i)=>{if(s){const e=$("p"+(i+1));e.style.backgroundImage=`url(${s})`;e.textContent=""}});
+const audio=SONG?new Audio(SONG):null;
+if(audio)audio.loop=true;
+$("enter").onclick=()=>{
+  $("gate").hidden=true;
+  if(audio){audio.play().catch(()=>{});$("music").hidden=false}
+};
+$("music").onclick=()=>{
+  if(audio.paused){audio.play();$("music").textContent="গান থামাও"}
+  else{audio.pause();$("music").textContent="গান চালাও"}
+};
+const Q=[
+["Ashik সবচেয়ে বেশি কাকে ভালোবাসে?",["Mobile","Priya","ঘুম"],1],
+["ঝগড়া হলে আগে কার sorry বলা উচিত?",["Ashik-এর","পাশের বাসার কারো","কারোরই না"],0],
+["Priya রাগ করলে Ashik কী করবে?",["ঘুমিয়ে পড়বে","পাল্টা রাগ করবে","রাগ ভাঙাবে"],2],
+["Priya-র birthday কবে?",["8 November","11 August","18 November"],0],
+["Ashik-এর birthday কবে?",["8 November","11 August","1 August"],1],
+["ফুচকার শেষটা কে পাবে?",["Ashik","Priya, অবশ্যই","ফুচকাওয়ালা"],1],
+["রাত ২টায় Priya call দিলে?",["ধরতেই হবে","Phone বন্ধ","সকালে ধরবে"],0],
+["“আমি রাগ করিনি” মানে কী?",["রাগ করেনি","অনেক রাগ করেছে","ঘুম পেয়েছে"],1],
+["সবচেয়ে সুন্দর হাসি কার?",["Ashik-এর","Priya-র","Toothpaste model-এর"],1],
+["Ashik-এর favourite জায়গা?",["Priya-র পাশে","বিছানা","চায়ের দোকান"],0],
+["Priya sad হলে কী লাগবে?",["Lecture","একটা লম্বা hug","Math বই"],1],
+["এই ভালোবাসা কত দিন চলবে?",["এক সপ্তাহ","পরীক্ষা পর্যন্ত","সারাজীবন"],2]];
+let i=0,score=0;
+function show(){
+  $("opts").textContent="";
+  if(i==Q.length){$("q").textContent=`তোমার score: ${score}/${Q.length}`;button("আবার খেলো",()=>{i=score=0;$("msg").textContent="";show()});return}
+  const [q,o,a]=Q[i];$("q").textContent=`${i+1}/${Q.length}. ${q}`;
+  o.forEach((t,k)=>button(t,()=>{if(k==a)score++;$("msg").textContent=k==a?"একদম ঠিক! ♥":"উঁহু, ভুল হলো!";i++;show()}));
+}
+function button(t,f){const b=document.createElement("button");b.textContent=t;b.onclick=f;$("opts").appendChild(b)}
+show();
+let tries=0;
+$("no").onclick=()=>{
+  tries++;
+  if(tries>=5){$("no").remove();$("ans").textContent="এখন আর উপায় নেই, Yes বলতেই হবে 😄";return}
+  const x=(tries%2?-1:1)*(30+Math.random()*60), y=30+Math.random()*90;
+  $("no").style.translate=`${x}px ${y}px`;
+  $("no").style.scale=1-tries*.15;
+};
+$("yes").onclick=()=>{
+  $("ans").textContent="জানতাম! আমিও তোমাকে অনেক ভালোবাসি ♥";
+  for(let k=0;k<20;k++){const h=document.createElement("span");h.className="h";h.textContent="♥";h.style.left=Math.random()*92+"%";h.style.animationDelay=Math.random()+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),4200)}
+};
+function count(){[["b1","Priya",8,11],["b2","Ashik",11,8]].forEach(([id,name,d,m])=>{
+  const n=new Date(),today=n.getDate()==d&&n.getMonth()==m-1;let t=new Date(n.getFullYear(),m-1,d);
+  if(t<n)t=new Date(n.getFullYear()+1,m-1,d);
+  const s=today?0:Math.floor((t-n)/1000);
+  const u=[[s/86400|0,365,"দিন"],[(s/3600|0)%24,24,"ঘণ্টা"],[(s/60|0)%60,60,"মিনিট"],[s%60,60,"সেকেন্ড"]];
+  $(id).innerHTML=(today?`আজ ${name}-র জন্মদিন! 🎉`:`🎂 ${name}-র জন্মদিন আসতে বাকি`)+'<div class="clock">'+u.map(([v,max,l])=>`<div style="--p:${v/max*100}"><span><b>${v.toLocaleString("bn-BD")}</b>${l}</span></div>`).join("")+'</div>';
+})}
+count();setInterval(count,1000);
+setInterval(()=>{if(document.hidden)return;const b=document.createElement("span");b.className="bub";b.textContent=["💗","💖","💕","😘"][Math.random()*4|0];b.style.left=Math.random()*85+"%";document.body.appendChild(b);setTimeout(()=>b.remove(),9000)},900);
+function memory(){
+  const cards=[..."🌹🍫🧸💍🌙🎂☕🦋"].flatMap(x=>[x,x]).sort(()=>Math.random()-.5);
+  let open=[],found=0,moves=0;$("mem").textContent="";$("memmsg").textContent="";
+  cards.forEach(c=>{const b=document.createElement("button");b.textContent="♥";$("mem").appendChild(b);
+    b.onclick=()=>{if(open.length==2||b.textContent!="♥")return;b.textContent=c;open.push(b);
+      if(open.length<2)return;moves++;
+      if(open[0].textContent==c){open=[];if(++found==8)$("memmsg").textContent=`সব মিলিয়ে ফেলেছ, ${moves} চালে! 🎉`}
+      else setTimeout(()=>{open.forEach(e=>e.textContent="♥");open=[]},700)}});
+}
+$("memnew").onclick=memory;memory();
+$("go").onclick=()=>{
+  let s=0,t=30,hop;$("go").disabled=true;$("field").textContent="";
+  const x=document.createElement("button");x.textContent="💖";x.setAttribute("aria-label","heart");
+  const info=()=>$("catchmsg").textContent=`ধরেছ: ${s}/20, সময়: ${t}`;
+  const move=()=>{const f=$("field");x.style.left=Math.random()*(f.clientWidth-60)+"px";x.style.top=Math.random()*(f.clientHeight-60)+"px";x.animate([{opacity:0,scale:.2},{opacity:1,scale:1.2,offset:.2},{opacity:1,scale:1,offset:.8},{opacity:0,scale:.2}],{duration:1000,fill:"forwards"});clearTimeout(hop);hop=setTimeout(move,1000)};
+  const hit=()=>{s++;info();move()};
+  x.onpointerdown=e=>{e.preventDefault();hit()};
+  x.onclick=e=>{if(!e.detail)hit()};
+  $("field").appendChild(x);move();info();
+  const tick=setInterval(()=>{t--;info();if(t<=0||s>=20){clearInterval(tick);clearTimeout(hop);x.remove();$("go").disabled=false;$("catchmsg").textContent=s>=20?"তুমি জিতে গেছ! আমার সব ভালোবাসা তোমার ♥":`${s} টা ধরেছ, আরেকবার চেষ্টা করো সোনা ♥`}},1000);
+};
+const why="তোমার হাসি|তোমার চোখ|তোমার কণ্ঠ|তোমার ছোট ছোট রাগ|তোমার যত্ন|তোমার পাগলামি|তুমি আমাকে বোঝো|তোমার সরলতা|তোমার চুল|তোমার অভিমান|তুমি মন দিয়ে শোনো|তোমার সাহস|তোমার মায়া|তোমার লাজুক মুখ|তোমার সততা|তোমার good morning|তোমার বকা|তুমি আমার শান্তি|তোমার স্বপ্নগুলো|তোমার পাশে সব সহজ লাগে|তুমি আমাকে ভালো মানুষ হতে শেখাও|তোমার খুনসুটি|তোমার ধৈর্য|তোমার সাজ|তুমি শুধু তুমি".split("|");
+let w=0;$("why").onclick=()=>{const k=w++%why.length;$("reason").textContent=`কারণ ${k+1}/${why.length}: ${why[k]} ♥`};
+let hugs=0;$("hug").onclick=()=>$("hugmsg").textContent=`${(++hugs).toLocaleString("bn-BD")} টা hug পাঠানো হলো 🤗`;
+const T=["একটা hug 🤗","একসাথে ফুচকা 😋","একটা গান শোনাও 🎵","ঘুরতে যাওয়া 🌸","৩টা প্রশংসা করো 💬","লম্বা phone call 📞"];
+let turn=0;$("spin").onclick=()=>{const k=Math.random()*6|0;turn+=1800;$("spin").disabled=true;$("task").textContent="ঘুরছে…";
+  $("wheel").style.rotate=`${turn-(k*60+30)}deg`;setTimeout(()=>{$("task").textContent=T[k];$("spin").disabled=false},3100)};
+$("measure").onclick=()=>{let v=0;$("measure").disabled=true;const go=setInterval(()=>{v+=2;$("meter").style.setProperty("--f",Math.min(v,100)+"%");$("pct").textContent=v+"%";
+  if(v>=150){clearInterval(go);$("pct").textContent="∞ Meter ভেঙে গেছে! মাপা যাবে না ♥";$("measure").disabled=false}},40)};
+function ttt(){
+  const g=Array(9).fill(""),el=$("ttt");el.textContent="";$("tmsg").textContent="";let over=false;
+  const L=["012","345","678","036","147","258","048","246"].map(l=>[...l].map(Number));
+  const put=(i,m)=>{g[i]=m;el.children[i].textContent=m;
+    if(L.some(l=>l.every(k=>g[k]==m))){over=true;$("tmsg").textContent=m=="❤️"?"তুমি জিতলে! পুরস্কার একটা মিষ্টি চুমু 😘":"আমি জিতলাম! এবার একটা hug দাও 🤗"}
+    else if(g.every(v=>v)){over=true;$("tmsg").textContent="সমান সমান, ঠিক আমাদের ভালোবাসার মতো ♥"}};
+  const near=m=>{for(const l of L){const e=l.filter(k=>!g[k]);if(e.length==1&&l.filter(k=>g[k]==m).length==2)return e[0]}};
+  g.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","ঘর "+(i+1));el.appendChild(b);
+    b.onclick=()=>{if(over||g[i])return;put(i,"❤️");if(over)return;
+      const free=g.map((v,k)=>v?-1:k).filter(k=>k>=0);
+      put(near("💋")??near("❤️")??free[Math.random()*free.length|0],"💋")}});
+}
+$("tnew").onclick=ttt;ttt();
+const lab=["Hug 🤗","ফুচকা 😋","গান 🎵","ঘুরতে 🌸","প্রশংসা 💬","Call 📞"];
+const pt=(a,r)=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)].join(" ");
+$("wheel").innerHTML='<svg viewBox="0 0 200 200">'+lab.map((t,k)=>`<path d="M100 100L${pt(k*60,100)}A100 100 0 0 1 ${pt(k*60+60,100)}Z" fill="${k%2?"#7a1f5c":"#c2255c"}" stroke="#f6c77d"/><text transform="rotate(${k*60+30} 100 100)" x="100" y="36" text-anchor="middle" font-size="13" fill="#fff4ec">${t}</text>`).join("")+'<circle cx="100" cy="100" r="18" fill="#f6c77d"/><text x="100" y="107" text-anchor="middle" font-size="20" fill="#7a1f5c">♥</text></svg>';
+
+const ds=[...document.querySelectorAll("details")], env=document.createElement("div"), dlg=document.createElement("dialog");
+env.id="env";ds[0].before(env);document.body.appendChild(dlg);let typing;
+ds.forEach(d=>{const b=document.createElement("button"), title=d.querySelector("summary").textContent, text=d.querySelector("p").innerHTML.replace(/<br\s*\/?>/g,"\n");
+  b.innerHTML="<b>💌</b>";b.dataset.text=text;b.append(title.replace(" এটা খোলো",""));env.appendChild(b);d.remove();
+  b.onclick=()=>{clearInterval(typing);dlg.textContent="";const p=document.createElement("p"),c=document.createElement("button");c.textContent="বন্ধ করো";c.onclick=()=>dlg.close();dlg.append(p,c);dlg.showModal();
+    const chars=[...b.dataset.text];let n=0;typing=setInterval(()=>{p.textContent+=chars[n++];if(n>=chars.length)clearInterval(typing)},35)}});
+
+["তুমি আমার সব","তোমাকে ছাড়া ভালো লাগে না","তোমার হাসি আমার ওষুধ","আজ একটা ফুচকা পাওনা","তুমি একটু বেশিই cute","আমার ভবিষ্যৎ তুমি","রাগ করলেও মিষ্টি লাগো","I love you, Priya"].forEach(m=>{
+  const b=document.createElement("button");b.textContent="🎈";b.setAttribute("aria-label","বেলুন");$("bal").appendChild(b);
+  b.onclick=()=>{b.textContent="💥";b.disabled=true;$("balmsg").textContent=m+" ♥"}});
+
+const cv=$("sc"),cx=cv.getContext("2d");cx.fillStyle="#d9a441";cx.fillRect(0,0,300,150);cx.fillStyle="#3a1530";cx.font="600 22px sans-serif";cx.textAlign="center";cx.fillText("এখানে ঘষো ✨",150,82);
+const rub=e=>{const r=cv.getBoundingClientRect();cx.globalCompositeOperation="destination-out";cx.beginPath();cx.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*150/r.height,20,0,7);cx.fill()};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);rub(e)};cv.onpointermove=e=>{if(e.buttons)rub(e)};
+
+let taps=0;$("gift").onclick=()=>{taps++;
+  if(taps<3){$("gmsg").textContent=taps==1?"আরেকটু…":"আর একবার!"}
+  else{$("gift").textContent="💍";$("gmsg").textContent="সারাজীবন আমার পাশে থাকবে, Priya? ♥"}};
+</script>
+<style>
+#dot{position:fixed;left:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));z-index:4;margin:0;width:3rem;height:3rem;padding:0;border:2px solid #f6c77d;color:#3a1530;font-size:2.2rem;line-height:1}
+#adm{white-space:normal;width:100%;max-width:40rem;height:100%;max-height:100%;border-radius:0;padding:1rem 1rem 6rem}
+#adm input,#adm textarea{width:100%;padding:.6rem;font:16px/1.6 sans-serif}
+#adm textarea{height:45vh}
+.row{display:flex;align-items:center;gap:.2rem;border-bottom:1px solid #3a153033;text-align:left}
+.row span{flex:1}.row button{padding:.3rem .8rem;font-size:.9rem}
+#plus{position:fixed;right:1rem;bottom:1rem;width:3.6rem;height:3.6rem;padding:0;font-size:2rem}
+.added{display:block;width:calc(100% - 1.5rem);max-width:40rem;margin:1.5rem auto;border:0;height:200px}
+</style>
+<button id="dot" aria-label="admin">•</button>
+<dialog id="adm">
+<button id="x">বন্ধ করো</button><p id="st"></p>
+<div id="in"><input id="pw" type="password" placeholder="Secret code"><button id="login">Login</button></div>
+<div id="panel" hidden><div id="list"></div><button id="plus" aria-label="নতুন যোগ করো">+</button></div>
+<div id="ed" hidden><h3 id="title"></h3><p id="help"></p><textarea id="code"></textarea><button id="save">Save</button><button id="back">ফিরে যাও</button></div>
+</dialog>
+<script>
+(()=>{
+const URL_="https://qzppdbmjjymxqlwkzzbc.supabase.co", KEY="sb_publishable_FGDlN2yr4pIg_whqBsR-4w_F46XhEwO";
+const g=id=>document.getElementById(id), say=t=>g("st").textContent=t;
+let token="",rows=[],onSave;
+async function api(path,opt={}){
+  const head={apikey:KEY,"Content-Type":"application/json"};
+  if(token)head.Authorization="Bearer "+token;
+  const r=await fetch(URL_+path,{...opt,headers:head}),t=await r.text(),d=t?JSON.parse(t):null;
+  if(!r.ok)throw new Error(d&&(d.message||d.msg||d.error_description)||r.status);
+  return d;
+}
+const lines=v=>v.split("\n").map(s=>s.trim()).filter(Boolean);
+// every old section, with its editable text
+const parts=[...document.querySelectorAll("body>section")].map((el,n)=>{
+  const h2=el.querySelector("h2"), name=h2?h2.textContent:["নামের অংশ","ছবির অংশ"][n]||"লেখা "+n;
+  const p={el,name,help:"প্রতি লাইনে একটা লেখা। লাইনের সংখ্যা বদলাবে না।"};
+  const t=[...el.querySelectorAll("h1,h2,p:not([id]),#sw b")];
+  p.get=()=>t.map(e=>e.innerHTML.replace(/<br\s*\/?>/g," / ")).map(s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent}).join("\n");
+  p.set=v=>lines(v).forEach((s,i)=>{if(!t[i])return;t[i].textContent="";s.split(" / ").forEach((x,k)=>{if(k)t[i].append(document.createElement("br"));t[i].append(x)})});
+  if(el.querySelector("#wheel")){p.help="৬টা লাইন, চাকার ৬টা কাজ (ছোট করে লেখো)।";p.get=()=>T.join("\n");
+    p.set=v=>lines(v).slice(0,6).forEach((s,k)=>{T[k]=s;el.querySelectorAll("#wheel text")[k].textContent=s})}
+  if(el.querySelector("#env")){const b=[...el.querySelectorAll("#env button")];p.help="৬টা চিঠি, দুই চিঠির মাঝে --- লেখা লাইন।";
+    p.get=()=>b.map(e=>e.dataset.text).join("\n---\n");p.set=v=>v.split(/\n\s*---\s*\n/).forEach((s,k)=>{if(b[k])b[k].dataset.text=s})}
+  if(el.querySelector("#why")){p.help="প্রতি লাইনে একটা কারণ।";p.get=()=>why.join("\n");p.set=v=>why.splice(0,why.length,...lines(v))}
+  if(el.querySelector("#opts")){p.help="প্রতি লাইনে: প্রশ্ন | উত্তর১ | উত্তর২ | উত্তর৩ | সঠিক নম্বর";
+    p.get=()=>Q.map(([q,o,a])=>[q,...o,a+1].join(" | ")).join("\n");
+    p.set=v=>{const n=lines(v).map(l=>{const c=l.split("|").map(s=>s.trim()),a=c.pop()-1;return [c[0],c.slice(1),a]});Q.splice(0,Q.length,...n);i=score=0;show()}}
+  p.orig=p.get();return p;
+});
+const box=document.createElement("div");g("dot").before(box);
+addEventListener("message",e=>{const f=[...document.querySelectorAll(".added")].find(f=>f.contentWindow===e.source);if(f&&e.data&&e.data.h)f.style.height=Math.min(e.data.h,3000)+"px"});
+function frame(code){
+  const f=document.createElement("iframe");f.className="added";f.sandbox="allow-scripts";f.title="নতুন অংশ";
+  f.srcdoc='<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:1rem;color:#ffeef1;font-family:sans-serif;text-align:center}</style>'+code+'<script>new ResizeObserver(()=>parent.postMessage({h:document.body.offsetHeight},"*")).observe(document.body)<\/script>';
+  return f;
+}
+const over=name=>{const r=rows.find(r=>r.code.startsWith("@@")&&JSON.parse(r.code.slice(2)).name===name);return r?{id:r.id,...JSON.parse(r.code.slice(2))}:{name}};
+const send=(id,code)=>api("/rest/v1/features"+(id?"?id=eq."+id:""),{method:id?"PATCH":"POST",body:JSON.stringify({code})});
+const drop=id=>api("/rest/v1/features?id=eq."+id,{method:"DELETE"});
+const run=async f=>{try{await f();await load();show_("panel");say("হয়ে গেছে ♥")}catch(e){say(e.message)}};
+const keep=(o,change)=>{const {id,...d}=o;return send(id,"@@"+JSON.stringify({...d,...change}))};
+function show_(v){["in","panel","ed"].forEach(k=>g(k).hidden=k!==v)}
+function edit(title,help,value,fn){g("title").textContent=title;g("help").textContent=help;g("code").value=value;onSave=fn;say("");show_("ed")}
+function row(name,buttons){const d=document.createElement("div"),s=document.createElement("span");d.className="row";s.textContent=name;d.append(s);
+  buttons.forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;d.append(b)});g("list").append(d)}
+async function load(){
+  rows=await api("/rest/v1/features?select=id,code&order=id");
+  box.textContent="";g("list").textContent="";
+  parts.forEach(p=>{
+    const o=over(p.name);
+    p.set(o.text??p.orig);
+    p.frame?.remove();p.frame=null;
+    if(o.html&&!o.hidden){p.frame=frame(o.html);p.el.after(p.frame)}
+    p.el.style.display=o.hidden||o.html?"none":"";
+    row((o.hidden?"🚫 ":"")+p.name,[
+      ["লেখা",()=>edit(p.name,p.help,p.get(),v=>keep(o,{text:v}))],
+      ["Code",()=>edit(p.name,"নিজের HTML code দিলে এই অংশের বদলে সেটা দেখাবে।",o.html||"",v=>keep(o,{html:v.trim()}))],
+      [o.hidden?"ফেরাও":"Delete",()=>run(()=>keep(o,{hidden:!o.hidden}))],
+      ...(o.id?[["আগেরটা",()=>run(()=>drop(o.id))]]:[])]);
+  });
+  rows.filter(r=>!r.code.startsWith("@@")).forEach((r,k)=>{
+    box.append(frame(r.code));
+    row("নতুন "+(k+1),[["Code",()=>edit("নতুন "+(k+1),"HTML code",r.code,v=>send(r.id,v))],["Delete",()=>run(()=>drop(r.id))]]);
+  });
+}
+g("dot").onclick=()=>g("adm").showModal();
+g("x").onclick=()=>g("adm").close();
+g("back").onclick=()=>show_("panel");
+g("plus").onclick=()=>edit("নতুন যোগ করো","HTML code paste করো।","",v=>send(null,v));
+g("save").onclick=()=>{const v=g("code").value;if(v.trim()||g("title").textContent!=="নতুন যোগ করো")run(()=>onSave(v))};
+g("login").onclick=async()=>{try{
+  const d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:"mdquotex568@gmail.com",password:g("pw").value.trim()})});
+  token=d.access_token;g("pw").value="";await load();show_("panel");say("");
+}catch(e){say(e.message)}};
+load().catch(e=>say(e.message));
+})();
+</script>
+</body>
+
+</html>
